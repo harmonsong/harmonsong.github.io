@@ -16,6 +16,7 @@
     height="{{ include.height }}"
     alt="{{ include.alt }}"
     loading="lazy"
+    onerror="this.onerror=null; this.removeAttribute('srcset'); this.src=this.dataset.zoomSrc;"
   >
   <figcaption>
     <strong>Figure {{ include.n }}.</strong>

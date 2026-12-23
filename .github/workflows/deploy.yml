@@ -63,10 +63,16 @@ permissions:
 jobs:
   deploy:
     # available images: https://github.com/actions/runner-images#available-images
-    runs-on: ubuntu-latest
+    # Pinned because newer images no longer provide Ruby 3.2.2
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout 🛎️
         uses: actions/checkout@v4
+      - name: Install ImageMagick 🖼️ # generates the responsive WebP figures
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y imagemagick
+          convert -version
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
         with:

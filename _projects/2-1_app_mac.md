@@ -2,8 +2,11 @@
 layout: page_nav
 pgtitle: Numerical Study of MAC Waves in the Earth's outer core
 title: Numerical Simulation of Magnetic-Archimedes-Coriolis Waves in the Earth's Outer Core
-description: Geophysics:Fluid Dynamic of Core-Mantle Boundary
+description: Core dynamics
 img: assets/img/research/3/chaos1.png
+thumb: /assets/img/thumbs/mac.webp
+thumb_fit: cover
+summary: Simulates Magnetic-Archimedes-Coriolis waves to explain interannual changes in Earth's magnetic field.
 importance: 2
 category: Application
 related_publications: true

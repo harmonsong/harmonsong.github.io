@@ -1,21 +1,18 @@
 ---
 layout: default
 ---
-
-<div class="container">
-  <div class="row">
-    <!-- Left side navigation bar -->
-    <div class="col-md-3">
-      {% include 1-navbar.liquid %}
-    </div>
-
-    <!-- Main content -->
-    <div class="col-md-9 post">
-      <header class="post-header">
-        <h1 class="post-title-pro">{{ page.title }}</h1>
-        <p class="post-description">{{ page.description }}</p>
-      </header>
-
+<div class="project post">
+  <header class="post-header">
+    <p class="project-back"><a href="{{ '/Research/' | relative_url }}">All research</a></p>
+    <h1 class="post-title">{{ page.title }}</h1>
+    <p class="post-description">
+      {{ page.description }}
+      {% if page.venue %}· {{ page.venue }}{% endif %}
+    </p>
+  </header>
+  <div class="split">
+    <div class="split-side">{% include 1-navbar.liquid %}</div>
+    <div class="split-main">
       <article>
         {{ content }}
       </article>

@@ -1,0 +1,38 @@
+<ul class="contact-links">
+  {% if site.email %}
+    <li>
+      <a href="mailto:{{ site.email | encode_email }}"><i class="fa-solid fa-envelope" aria-hidden="true"></i>Email</a>
+    </li>
+  {% endif %}
+  {% if site.scholar_userid %}
+    <li>
+      <a href="https://scholar.google.com/citations?user={{ site.scholar_userid }}"><i class="ai ai-google-scholar" aria-hidden="true"></i>Scholar</a>
+    </li>
+  {% endif %}
+  {% if site.orcid_id %}
+    <li>
+      <a href="https://orcid.org/{{ site.orcid_id }}"><i class="ai ai-orcid" aria-hidden="true"></i>ORCID</a>
+    </li>
+  {% endif %}
+  {% if site.github_username %}
+    <li>
+      <a href="https://github.com/{{ site.github_username }}"><i class="fa-brands fa-github" aria-hidden="true"></i>GitHub</a>
+    </li>
+  {% endif %}
+  {% if site.instagram_id %}
+    <li>
+      <a href="https://instagram.com/{{ site.instagram_id }}"><i class="fa-brands fa-instagram" aria-hidden="true"></i>Instagram</a>
+    </li>
+  {% endif %}
+  {% if site.wechat_qr %}
+    <li>
+      <button type="button" id="WeChatBtn"><i class="fa-brands fa-weixin" aria-hidden="true"></i>WeChat</button>
+    </li>
+  {% endif %}
+</ul>
+{% if site.wechat_qr %}
+  <div id="WeChatMod" class="wechat-modal">
+    <img src="{{ site.wechat_qr | prepend: 'assets/img/' | relative_url }}" alt="WeChat QR code" id="WeChatQR" loading="lazy">
+  </div>
+  {% include scripts/wechatModal.liquid %}
+{% endif %}

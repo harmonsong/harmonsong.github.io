@@ -1,9 +1,12 @@
 ---
 layout: page_nav
 pgtitle: Complex Fault Tomography Using FJ-PST (San Jacinto Fault Zone)
-title: Refine Shallow Vs Model of Complex Subsurface Structures by F-J Multimodal Tomography with Partition Similarity Test-- A Case Study at San Jacinto Fault Zone
-description: Geophysics:Seiemology
+title: "Refine Shallow Vs Model of Complex Subsurface Structures by F-J Multimodal Tomography with Partition Similarity Test: A Case Study at San Jacinto Fault Zone"
+description: Seismology
 img: assets/img/research/4/cover.png
+thumb: /assets/img/thumbs/sanjacinto.webp
+venue: Published in SRL
+summary: Images the Sagebrush Flat site in high resolution, revealing two buried low-velocity channels, a trapping structure and an inferred fault.
 importance: 1
 category: Application
 related_publications: true

@@ -1,0 +1,21 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "site",
+      "runtimeExecutable": "docker",
+      "runtimeArgs": [
+        "run", "--rm", "--name", "harmonsong-preview",
+        "-p", "127.0.0.1:8080:8080",
+        "-v", "alfolio-gems:/usr/local/bundle",
+        "-v", ".:/srv/jekyll",
+        "-w", "/srv/jekyll",
+        "-e", "BUNDLE_FROZEN=true",
+        "-e", "LANG=C.UTF-8",
+        "ruby:3.2.2",
+        "bundle", "exec", "jekyll", "serve", "--host", "0.0.0.0", "--port", "8080", "--force_polling"
+      ],
+      "port": 8080
+    }
+  ]
+}

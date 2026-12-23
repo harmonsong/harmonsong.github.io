@@ -1,0 +1,16 @@
+{% comment %} One project as a row: figure on a white plate, then title and summary. {% endcomment %}
+<a class="work-row" href="{{ include.project.url | relative_url }}">
+  <span class="plate{% if include.project.thumb_fit == 'cover' %} plate-cover{% endif %}">
+    <img src="{{ include.project.thumb | relative_url }}" alt="" loading="lazy">
+  </span>
+  <span class="work-text">
+    <span class="work-title">{{ include.title }}</span>
+    <span class="work-summary">{{ include.summary }}</span>
+    {% if include.show_meta %}
+      <span class="work-meta">
+        {{- include.project.description -}}
+        {%- if include.project.venue %} · {{ include.project.venue }}{% endif -%}
+      </span>
+    {% endif %}
+  </span>
+</a>

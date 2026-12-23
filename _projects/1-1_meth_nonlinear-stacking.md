@@ -2,8 +2,11 @@
 layout: page_nav
 pgtitle: Non-linear CCFs Stacking for the F-J Method
 title: The Effects of Nonlinear Cross-correlation Function Stacking Methods on F-J Dispersion Extraction
-description: Geophysics:Seiemology
+description: Seismology
 img: assets/img/research/1/cover_stacking.png
+thumb: /assets/img/thumbs/stacking.webp
+venue: AGU 2023 poster
+summary: Compares three nonlinear stacking methods with linear stacking, and finds that frequency-domain probability selection stacking (FPS) suits the F-J method best.
 importance: 2
 category: Methodology
 related_publications: false

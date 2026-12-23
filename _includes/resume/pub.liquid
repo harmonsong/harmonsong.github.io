@@ -1,21 +1,14 @@
-<h3 class="font-weight-medium">Publications and Presentations</h3>
-<ul class="list-unstyled">
-  {% assign items = site.data.resume.pub %}
-  {% if items %}
-    {% for item in items %}
-      <li style="margin-bottom: 10px;">
-        <div style="display: flex; align-items: flex-start;">
-          <span style="width: 30px; text-align: left; font-size: 0.95rem; font-weight: light;">[{{ item.id }}]</span>
-          <span class="ml-1 ml-md-4" style="font-size: 0.95rem;">
-            {{ item.name }} 
-            {% if item.url %}
-              <a href="{{ item.url }}" target="_blank" style="font-size: 0.95rem; color: #007bff; text-decoration: none; margin-left: 5px;">Link</a>
-            {% endif %}
-          </span>
-        </div>
-      </li>
-    {% endfor %}
-  {% else %}
-    <li>No publications or presentations available.</li>
-  {% endif %}
+<h2 class="split-side">Publications and presentations</h2>
+<ul class="split-main dated-list pubs">
+  {% for item in site.data.resume.pub %}
+    <li>
+      <span class="pub-type">{{ item.type | split: ' (' | first }}</span>
+      <div>
+        {{ item.name | replace: 'Shuhao Song', '<strong>Shuhao Song</strong>' | split: ' doi: ' | first }}
+        {% if item.url -%}
+          <a href="{{ item.url }}">Link</a>
+        {%- endif %}
+      </div>
+    </li>
+  {% endfor %}
 </ul>

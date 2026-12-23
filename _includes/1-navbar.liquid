@@ -1,24 +1,31 @@
-<nav id="sidebar_pro" class="sticky-top" style="padding-top: 100px;"> <!-- Adjust the padding value as needed -->
-  <ul class="nav flex-column" id="nav-list">
-    <!-- This will be populated with the headings automatically -->
-  </ul>
+<nav class="page-toc" aria-label="On this page">
+  <ul></ul>
 </nav>
-
 <script>
-  // JavaScript to generate the navigation from the h2 headings
   document.addEventListener('DOMContentLoaded', function () {
-    var navList = document.getElementById('nav-list');
-    var headings = document.querySelectorAll('article h2'); // Only select h2 elements
-    headings.forEach(function (heading) {
-      var listItem = document.createElement('li');
-      listItem.className = 'nav-item';
-
+    var list = document.querySelector('.page-toc ul');
+    var headings = Array.from(document.querySelectorAll('article h2[id]'));
+    var links = headings.map(function (heading) {
+      var item = document.createElement('li');
       var link = document.createElement('a');
-      link.className = 'nav-link';
-      link.href = '#' + heading.id; // Use heading ID for link
-      link.textContent = heading.textContent; // Use heading text for link
-      listItem.appendChild(link);
-      navList.appendChild(listItem);
+      link.href = '#' + heading.id;
+      link.textContent = heading.textContent;
+      item.appendChild(link);
+      list.appendChild(item);
+      return link;
     });
+    // Mark the last heading that has passed the top of the reading area
+    function markCurrent() {
+      var current = -1;
+      headings.forEach(function (heading, i) {
+        if (heading.getBoundingClientRect().top < 140) current = i;
+      });
+      links.forEach(function (link, i) {
+        if (i === current) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
+      });
+    }
+    window.addEventListener('scroll', markCurrent, { passive: true });
+    markCurrent();
   });
 </script>

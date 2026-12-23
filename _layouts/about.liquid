@@ -1,90 +1,81 @@
 ---
 layout: default
 ---
-<div class="post">
-  <header class="post-header hero-section">
-    <!-- Seismic wave background -->
-    <div class="seismic-bg" aria-hidden="true">
-      <svg viewBox="0 0 1200 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-        <path class="wave wave-1" d="M0,100 Q150,60 300,100 T600,100 T900,100 T1200,100" fill="none" stroke="currentColor" stroke-width="1"/>
-        <path class="wave wave-2" d="M0,120 Q150,80 300,120 T600,120 T900,120 T1200,120" fill="none" stroke="currentColor" stroke-width="0.8"/>
-        <path class="wave wave-3" d="M0,80 Q150,120 300,80 T600,80 T900,80 T1200,80" fill="none" stroke="currentColor" stroke-width="0.6"/>
-        <path class="wave wave-4" d="M0,140 Q150,100 300,140 T600,140 T900,140 T1200,140" fill="none" stroke="currentColor" stroke-width="0.5"/>
-        <path class="wave wave-5" d="M0,60 Q150,100 300,60 T600,60 T900,60 T1200,60" fill="none" stroke="currentColor" stroke-width="0.4"/>
-      </svg>
+<div class="home">
+  <section class="hero split">
+    <div class="split-side">
+      <img
+        class="hero-photo"
+        src="{{ page.profile.image | prepend: 'assets/img/' | relative_url | bust_file_cache }}"
+        width="640"
+        height="640"
+        alt="Portrait of {{ site.first_name }} {{ site.last_name }}"
+      >
     </div>
-    <h1 class="post-title hero-title">
-      {% if site.title == 'blank' %}
-        <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
+    <div class="split-main">
+      <h1 class="hero-name">
+        {{ site.first_name }}
         {{ site.last_name }}
-      {% else %}
-        {{ site.title }}
+        {% if page.native_name -%}
+          <span class="hero-native" lang="zh">{{ page.native_name }}</span>
+        {%- endif %}
+      </h1>
+      <p class="hero-role">{{ page.subtitle }}</p>
+      <article class="hero-bio">{{ content }}</article>
+      {% if page.social %}
+        {% include contact_links.liquid %}
       {% endif %}
-    </h1>
-    <p class="desc hero-subtitle">{{ page.subtitle }}</p>
-  </header>
+      {% if page.address %}
+        <p class="hero-address">{{ page.address }}</p>
+      {% endif %}
+    </div>
+  </section>
 
-  <article>
-    {% if page.profile %}
-      <div class="profile float-{% if page.profile.align == 'left' %}left{% else %}right{% endif %}">
-        {% if page.profile.image %}
-          {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
-          {% if page.profile.image_circular %}
-            {% assign profile_image_class = 'img-fluid z-depth-1 rounded-circle' %}
-          {% else %}
-            {% assign profile_image_class = 'img-fluid z-depth-1
-      rounded' %}
-          {% endif %}
-          {% capture sizes %}(min-width: {{site.max_width}}) {{ site.max_width | minus: 30 | times: 0.3}}px, (min-width: 576px)
-      30vw, 95vw"{% endcapture %}
-          {%
-            include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=page.profile.image
-            cache_bust=true
-          %}
-        {% endif %}
-        {% if page.profile.more_info %}
-          <div class="more-info">{{ page.profile.more_info }}</div>
-        {% endif %}
+  {% if page.free_oscillations %}
+    {% include free_oscillations.liquid %}
+  {% endif %}
+
+  {% if page.interests %}
+    <section class="split">
+      <h2 class="split-side">Research interests</h2>
+      <div class="split-main">
+        <p>{{ page.interests.intro | markdownify | remove: '<p>' | remove: '</p>' }}</p>
+        <ul class="interests">
+          {% for item in page.interests.items %}
+            <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
       </div>
-    {% endif %}
+    </section>
+  {% endif %}
 
-    <div class="clearfix">{{ content }}</div>
+  {% if page.news and site.announcements.enabled %}
+    <section class="split">
+      <h2 class="split-side">News</h2>
+      <div class="split-main">{% include news.liquid limit=true %}</div>
+    </section>
+  {% endif %}
 
-    <!-- News -->
-    {% if page.news and site.announcements.enabled %}
-      <h2>
-        <a href="{{ '/news/' | relative_url }}" style="color: inherit">News</a>
-      </h2>
-      {% include news.liquid limit=true %}
-    {% endif %}
+  {% if page.selected_papers %}
+    <section class="split">
+      <h2 class="split-side">Selected publication</h2>
+      <div class="split-main">{% include selected_papers.liquid %}</div>
+    </section>
+  {% endif %}
 
-    <!-- Latest posts -->
-    {% if site.latest_posts.enabled %}
-      <h2>
-        <a href="{{ '/blog/' | relative_url }}" style="color: inherit">latest posts</a>
-      </h2>
-      {% include latest_posts.liquid %}
-    {% endif %}
-
-    <!-- Selected papers -->
-    {% if page.selected_papers %}
-      <h2>
-        <a href="{{ '/publications/' | relative_url }}" style="color: inherit">Selected Publications</a>
-      </h2>
-      {% include selected_papers.liquid %}
-    {% endif %}
-
-    <!-- Social -->
-    {% if page.social %}
-      <div class="social">
-        <div class="contact-icons">{% include social.liquid %}</div>
-
-        <div class="contact-note">{{ site.contact_note }}</div>
+  {% if page.previous_work %}
+    <section class="split">
+      <h2 class="split-side">Previous work</h2>
+      <div class="split-main">
+        <p>{{ page.previous_work.intro | markdownify | remove: '<p>' | remove: '</p>' }}</p>
+        {% for item in page.previous_work.items %}
+          {% assign project = site.projects | where: 'slug', item.project | first %}
+          {% include work_row.liquid project=project title=item.title summary=item.text %}
+        {% endfor %}
       </div>
-    {% endif %}
-
-    {% if site.newsletter.enabled and site.footer_fixed %}
-      {% include scripts/newsletter.liquid center=true %}
-    {% endif %}
-  </article>
+    </section>
+  {% endif %}
 </div>
+{% if page.free_oscillations %}
+  <script src="{{ '/assets/js/free-oscillations.js' | relative_url | bust_file_cache }}" defer></script>
+{% endif %}

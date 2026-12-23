@@ -1,9 +1,12 @@
 ---
 layout: page_nav
-pgtitle: FJ-PST:A Quantitative Partition Strategy for Array-based Surface Wave Tomography
-title: A Quantitative Subarray Selection Strategy for Array-based Surface Wave Tomography -- Partition Similarity Test (PST)
-description: Geophysics:Seiemology
+pgtitle: "FJ-PST: A Quantitative Partition Strategy for Array-based Surface Wave Tomography"
+title: "A Quantitative Subarray Selection Strategy for Array-based Surface Wave Tomography: Partition Similarity Test (PST)"
+description: Seismology
 img: assets/img/research/2/cover_dispersion.png
+thumb: /assets/img/thumbs/partition.webp
+venue: Published in SRL
+summary: Picks suitable subarrays quantitatively, by testing larger subarrays against smaller ones on the similarity of their dispersion curves.
 importance: 1
 category: Methodology
 related_publications: false
@@ -32,7 +35,7 @@ $$I(\omega,k) = \int_0^{+\infty}\tilde{C}(\omega,k)\cdot J_0(kr)rdr\tag{2}\label
 
 Here, $$I(ω,c)$$ represents the F-J spectrogram for a given angular frequency ω and velocity c. Under the assumption that the CCF approximates the imaginary part of the Green’s function in a flat multilayered elastic half-space, the Rayleigh wave dispersion curves can be extracted as peak values of $$I(\omega,c)$$. However, the interal over interstational distance $$r$$ makes this strategy an array-based method, which need a certain number of stations to extract one dispersion curves. And because under the assumption of using the axial symmetry of $$J_{0}$$, it assumes that the coverage of an array should have a <strong>layered velocity structure </strong>.
 
-### What happened if the subarry has a non-layered structure?
+### What happened if the subarray has a non-layered structure?
 The traditional partitioning method tests various sizes of regular shapes, such as circular or square partitions, to identify suitable configurations and employs moving windows to indiscriminately cover the array. While this approach can be effective in large-scale lithospheric tomography, it presents challenges for imaging complex structures. As noted in previous synthetic work {% cite synLi %} (Figure 1), the dispersion spectrogram obtained using the F-J method bifurcates into different structures' dispersion patterns when subjected to drastic velocity variations. Therefore, irregular-shaped subarrays are necessary to avoid crossing these areas. Although irregular-shaped partitions can be manually tested and selected, this significantly increases the workload.
 <div class="row">
     <div class="col-sm mt-3 mt-md-0">

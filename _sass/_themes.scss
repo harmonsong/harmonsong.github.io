@@ -5,24 +5,25 @@
 @use "sass:color";
 
 :root {
-  --global-bg-color: #{$sandstone-bg-light};
+  --global-bg-color: #{$paper};
   --global-code-bg-color: #{$code-bg-color-light};
-  --global-text-color: #{$sandstone-text-light};
-  --global-text-color-light: #{$sandstone-text-light-secondary};
-  --global-theme-color: #{$sandstone-accent-light};
-  --global-hover-color: #{$sandstone-accent-light};
+  --global-text-color: #{$ink};
+  --global-text-color-light: #{$ink-soft};
+  --global-theme-color: #{$ink-accent};
+  --global-hover-color: #{$ink-accent};
   --global-hover-text-color: #{$white-color};
-  --global-footer-bg-color: #2d2a26;
-  --global-footer-text-color: #{$sandstone-text-dark};
-  --global-footer-link-color: #{$sandstone-accent-dark};
-  --global-distill-app-color: #{$sandstone-text-light-secondary};
-  --global-divider-color: #{$sandstone-divider-light};
-  --global-card-bg-color: #{$sandstone-card-light};
+  --global-trace-color: #{$trace-light};
+  --global-footer-bg-color: #{$paper};
+  --global-footer-text-color: #{$ink-soft};
+  --global-footer-link-color: #{$ink-soft};
+  --global-distill-app-color: #{$ink-soft};
+  --global-divider-color: #{$paper-line};
+  --global-card-bg-color: #{$paper-raised};
   --global-highlight-color: #{$red-color-dark};
-  --global-back-to-top-bg-color: rgba(45, 42, 38, 0.5);
+  --global-back-to-top-bg-color: rgba(27, 35, 44, 0.55);
   --global-back-to-top-text-color: #{$white-color};
-  --global-newsletter-bg-color: #{$sandstone-bg-light};
-  --global-newsletter-text-color: #{$sandstone-text-light};
+  --global-newsletter-bg-color: #{$paper};
+  --global-newsletter-text-color: #{$ink};
 
   --global-tip-block: #42b983;
   --global-tip-block-bg: #e2f5ec;
@@ -70,23 +71,24 @@
 }
 
 html[data-theme="dark"] {
-  --global-bg-color: #{$sandstone-bg-dark};
+  --global-bg-color: #{$night};
   --global-code-bg-color: #{$code-bg-color-dark};
-  --global-text-color: #{$sandstone-text-dark};
-  --global-text-color-light: #{$sandstone-text-dark-secondary};
-  --global-theme-color: #{$sandstone-accent-dark};
-  --global-hover-color: #{$sandstone-accent-dark};
-  --global-hover-text-color: #{$sandstone-bg-dark};
-  --global-footer-bg-color: #{$sandstone-card-dark};
-  --global-footer-text-color: #{$sandstone-text-dark};
-  --global-footer-link-color: #{$sandstone-accent-dark};
-  --global-distill-app-color: #{$sandstone-text-dark-secondary};
-  --global-divider-color: #{$sandstone-divider-dark};
-  --global-card-bg-color: #{$sandstone-card-dark};
-  --global-back-to-top-bg-color: rgba(232, 224, 212, 0.4);
-  --global-back-to-top-text-color: #{$sandstone-bg-dark};
-  --global-newsletter-bg-color: #{$sandstone-card-dark};
-  --global-newsletter-text-color: #{$sandstone-text-dark};
+  --global-text-color: #{$chalk};
+  --global-text-color-light: #{$chalk-soft};
+  --global-theme-color: #{$chalk-accent};
+  --global-hover-color: #{$chalk-accent};
+  --global-hover-text-color: #{$night};
+  --global-trace-color: #{$trace-dark};
+  --global-footer-bg-color: #{$night};
+  --global-footer-text-color: #{$chalk-soft};
+  --global-footer-link-color: #{$chalk-soft};
+  --global-distill-app-color: #{$chalk-soft};
+  --global-divider-color: #{$night-line};
+  --global-card-bg-color: #{$night-raised};
+  --global-back-to-top-bg-color: rgba(230, 227, 220, 0.5);
+  --global-back-to-top-text-color: #{$night};
+  --global-newsletter-bg-color: #{$night-raised};
+  --global-newsletter-text-color: #{$chalk};
 
   --global-tip-block: #6bab7a;
   --global-tip-block-bg: #1e2e22;

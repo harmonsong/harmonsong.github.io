@@ -32,25 +32,27 @@ $grey-900: #212529;
 $white-color: #ffffff !default;
 $black-color: #000000 !default;
 
-// Sandstone theme colors
-$sandstone-bg-light: #faf8f5;
-$sandstone-text-light: #2d2a26;
-$sandstone-text-light-secondary: #8a7e6e;
-$sandstone-accent-light: #8b6914;
-$sandstone-card-light: #f5f0e8;
-$sandstone-divider-light: #e5dac8;
+// Site palette: ink on chart paper (light), night shift (dark)
+$paper: #faf8f4;
+$paper-raised: #f1eee7;
+$paper-line: #dcd7cc;
+$ink: #1b232c;
+$ink-soft: #5b636b;
+$ink-accent: #1d4f86;
+$trace-light: #b4532a;
 
-$sandstone-bg-dark: #1e1c18;
-$sandstone-text-dark: #e8e0d4;
-$sandstone-text-dark-secondary: #9a8e7e;
-$sandstone-accent-dark: #d4a853;
-$sandstone-card-dark: #2a2720;
-$sandstone-divider-dark: #3d3830;
+$night: #12181f;
+$night-raised: #1b232c;
+$night-line: #2f3945;
+$chalk: #e6e3dc;
+$chalk-soft: #9ba5af;
+$chalk-accent: #8fbce8;
+$trace-dark: #e0a45c;
 
 // Theme colors
 
-$code-bg-color-light: rgba($sandstone-accent-light, 0.08);
-$code-bg-color-dark: #2a2720 !default;
+$code-bg-color-light: rgba($ink-accent, 0.07);
+$code-bg-color-dark: #1b232c !default;
 
 // Font awesome location
 $fa-font-path: "../webfonts";

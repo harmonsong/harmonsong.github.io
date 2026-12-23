@@ -2,8 +2,11 @@
 layout: page_nav
 pgtitle: CCFs Correction for Multimodal Surface Wave Tomography (Ongoing)
 title: Cross-correlation Functions Correction for Multimodal Surface Wave Tomography (Ongoing)
-description: Geophysics:Seiemology
+description: Seismology
 img: assets/img/research/5/cover.png
+thumb: /assets/img/thumbs/correction.webp
+venue: Ongoing
+summary: Tests new ways to correct cross-correlation functions so that overtones stand out in the dispersion spectrogram.
 importance: 3
 category: Methodology
 related_publications: false
@@ -29,7 +32,7 @@ The currently standard processing procedures of the F-J method, referred to as t
 
 ## Updates 1.0 for CCFC_1: 
 + I developed and tested two new CCF correction strategies with a similar conceptual approach, which we will refer to as <strong>CCFC_1-1</strong> and <strong>CCFC_1-2</strong>. This post shares the inspiring results of our test of <strong>CCFC_1-1</strong> and <strong>CCFC_1-2</strong> in a dense array. (Update at 2024/10/10)
-+ This test was on seismic arryas deployed at eastern South China Block (SCB) (Figure 1.0-1).
++ This test was on seismic arrays deployed at eastern South China Block (SCB) (Figure 1.0-1).
  
 ### Test Data 
 <div class="row">

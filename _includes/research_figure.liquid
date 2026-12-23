@@ -1,0 +1,30 @@
+{% comment %}
+  A numbered research figure.
+  path: image under assets/img/research, width and height: its size in pixels, n: number, alt, caption: one line,
+  details: longer notes shown on demand, narrow: true for small plots
+{% endcomment %}
+{% assign figure_path = include.path | prepend: '/assets/img/research/' %}
+{% assign figure_base = figure_path | split: '.' | first %}
+<figure class="research-figure{% if include.narrow %} is-narrow{% endif %}">
+  <img
+    src="{{ figure_base | relative_url }}-800.webp"
+    srcset="{{ figure_base | relative_url }}-480.webp 480w, {{ figure_base | relative_url }}-800.webp 800w, {{ figure_base | relative_url }}-1400.webp 1400w"
+    sizes="(min-width: 768px) 700px, 92vw"
+    data-zoom-src="{{ figure_path | relative_url }}"
+    data-zoomable
+    width="{{ include.width }}"
+    height="{{ include.height }}"
+    alt="{{ include.alt }}"
+    loading="lazy"
+  >
+  <figcaption>
+    <strong>Figure {{ include.n }}.</strong>
+    {{ include.caption }}
+    {% if include.details %}
+      <details>
+        <summary>Read the figure notes</summary>
+        <p>{{ include.details }}</p>
+      </details>
+    {% endif %}
+  </figcaption>
+</figure>

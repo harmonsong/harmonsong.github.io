@@ -26,17 +26,17 @@ previous_work:
   intro: With [Prof. Xiaofei Chen](https://www.sustech.edu.cn/en/faculties/chenxiaofei.html), I worked on the Frequency-Bessel transform (F-J) method for multimodal surface wave tomography.
   items: # "project" is the file name in _projects, without .md
     - project: 1-1_meth_nonlinear-stacking
-      title: Nonlinear cross-correlation stacking
-      text: Integrating nonlinear stacking methods to improve dispersion spectrogram quality
+      title: Nonlinear stacking for the F-J method
+      text: Which way of stacking noise correlations gives the clearest dispersion spectrogram
     - project: 1-2_meth_partition
-      title: Quantitative subarray selection
-      text: A selection strategy based on dispersion curve similarity
+      title: FJ-PST, a partition similarity test
+      text: Choosing subarrays by how well their dispersion curves agree
     - project: 2-2_app_tomo-SGB
-      title: Vs structure of the Sagebrush Flat basin
-      text: Refined shallow structure at the San Jacinto Fault Zone
+      title: Imaging the San Jacinto Fault Zone
+      text: A high-resolution velocity model of the Sagebrush Flat site
     - project: 1-3_meth_cc-correction
-      title: Cross-correlation correction
-      text: New correction strategies to enhance overtone surface wave energy
+      title: Correcting noise correlations for overtones
+      text: New processing strategies that make overtones stand out
 ---
 
 I work with [Prof. Jeffrey Park](https://earth.yale.edu/profile/jeffrey-park) on normal-mode seismology, applying mathematics, physics, and computer science to real-world problems in Earth science. Before Yale, I received my B.S. and M.S. in Geophysics from the Southern University of Science and Technology (SUSTech).

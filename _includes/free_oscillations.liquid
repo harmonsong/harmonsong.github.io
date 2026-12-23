@@ -1,10 +1,20 @@
-<figure class="modes" id="free-oscillations" hidden>
-  <svg class="modes-trace" viewBox="0 0 960 120" preserveAspectRatio="none" aria-hidden="true">
-    <path vector-effect="non-scaling-stroke"></path>
-  </svg>
-  <div class="modes-axis" aria-hidden="true"><span>0 h</span><span>12 h</span><span>24 h</span><span>36 h</span></div>
-  <figcaption>
-    <span class="modes-note">Earth’s free oscillations, summed mode by mode. Switch one off to see what it adds.</span>
-    <span class="modes-keys" role="group" aria-label="Normal modes included in the trace"></span>
-  </figcaption>
+<figure class="modes glass" id="free-oscillations" hidden>
+  <canvas class="modes-globe" role="img" aria-label="Globe of dots swelling and shrinking as Earth rings after an earthquake"></canvas>
+  <div class="modes-body">
+    <p class="modes-note">
+      <strong>Earth rings like a bell after a large earthquake.</strong>
+      The trace records the motion at the marked station, greatly exaggerated on the globe. Switch modes off to see what each one adds.
+    </p>
+    <div class="modes-record">
+      <svg class="modes-trace" viewBox="0 0 960 120" preserveAspectRatio="none" aria-hidden="true">
+        <path vector-effect="non-scaling-stroke"></path>
+      </svg>
+      <span class="modes-playhead" aria-hidden="true"></span>
+    </div>
+    <div class="modes-axis" aria-hidden="true"><span>0 h</span><span>12 h</span><span>24 h</span><span>36 h</span></div>
+    <div class="modes-controls">
+      <div class="modes-keys" role="group" aria-label="Normal modes included"></div>
+      <button type="button" class="modes-quake">Start an earthquake</button>
+    </div>
+  </div>
 </figure>

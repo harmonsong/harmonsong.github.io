@@ -15,7 +15,7 @@ display_categories: [Methodology, Application]
   <h2 class="split-side">{{ category }}</h2>
   <div class="split-main">
     {% for project in categorized_projects %}
-      {% include work_row.liquid project=project title=project.pgtitle summary=project.summary show_meta=true %}
+      {% include work_row.liquid project=project title=project.title summary=project.summary show_meta=true %}
     {% endfor %}
   </div>
 </section>

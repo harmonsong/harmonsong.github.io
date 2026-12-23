@@ -13,6 +13,11 @@
   --global-hover-color: #{$ink-accent};
   --global-hover-text-color: #{$white-color};
   --global-trace-color: #{$trace-light};
+  --glass-fill: rgba(255, 254, 251, 0.62);
+  --glass-edge: rgba(27, 35, 44, 0.1);
+  --glass-shine: rgba(255, 255, 255, 0.9);
+  --glass-shadow: rgba(27, 35, 44, 0.09);
+  --glass-glow: rgba(29, 79, 134, 0.1);
   --global-footer-bg-color: #{$paper};
   --global-footer-text-color: #{$ink-soft};
   --global-footer-link-color: #{$ink-soft};
@@ -79,6 +84,11 @@ html[data-theme="dark"] {
   --global-hover-color: #{$chalk-accent};
   --global-hover-text-color: #{$night};
   --global-trace-color: #{$trace-dark};
+  --glass-fill: rgba(30, 40, 51, 0.6);
+  --glass-edge: rgba(230, 227, 220, 0.12);
+  --glass-shine: rgba(255, 255, 255, 0.1);
+  --glass-shadow: rgba(0, 0, 0, 0.35);
+  --glass-glow: rgba(143, 188, 232, 0.13);
   --global-footer-bg-color: #{$night};
   --global-footer-text-color: #{$chalk-soft};
   --global-footer-link-color: #{$chalk-soft};

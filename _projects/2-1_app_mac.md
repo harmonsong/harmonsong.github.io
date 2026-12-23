@@ -1,12 +1,16 @@
 ---
 layout: page_nav
-pgtitle: Numerical Study of MAC Waves in the Earth's outer core
-title: Numerical Simulation of Magnetic-Archimedes-Coriolis Waves in the Earth's Outer Core
+title: MAC waves in Earth's outer core
 description: Core dynamics
+venue: Undergraduate research
+summary: Numerical simulations of the waves that may drive year-to-year changes in Earth's magnetic field.
+glance:
+  question: Satellites see the magnetic field change over a few years. What in the core moves that fast?
+  approach: Solve the linearized equations of Magnetic-Archimedes-Coriolis (MAC) waves for their eigenmodes, and compare these with observations.
+  finding: Weakly damped modes near m = 6 and m = 7 resemble the observed patterns, which partly supports MAC waves as the cause.
 img: assets/img/research/3/chaos1.png
 thumb: /assets/img/thumbs/mac.webp
 thumb_fit: cover
-summary: Simulates Magnetic-Archimedes-Coriolis waves to explain interannual changes in Earth's magnetic field.
 importance: 2
 category: Application
 related_publications: true
@@ -17,18 +21,18 @@ cited_keys:
     - gillet2021
 ---
 
-## Abstract
-Recent satellite observations (2000–2020) have revealed interannual magnetic variations originating from Earth's core. These variations have periods close to the Alfvén time scale (τₐ ≈ 2 years), much shorter than the core's rotational period (τᵤ ≈ 150 years), suggesting they are not caused by core rotation. Instead, recent studies  {% cite gillet2021 %} suggest that these variations are likely due to Magnetic-Archimedes-Coriolis (MAC) waves, a type of magneto-hydrodynamic wave propagating within the core. This study aims to study the propagation and dispersion of MAC waves to better understand planetary magnetic field variations. By matching numerical simulations with geomagnetic variation observations, we can also infer physical properties of the outer core.
+## A fast signal from the core
 
-MAC waves result from perturbations in the liquid outer core, driven by the interaction of Lorentz force, Coriolis force, and buoyancy due to temperature gradients. Given the complexity of the governing equations and the nonlinearity of the core’s properties, a full theoretical solution is difficult. Therefore, this study will build a MATLAB program to simulate MAC waves, based on Prof. Yufeng Lin's previous work on MC waves. Using spherical harmonic analysis and a simplified core model, the simulation will help identify possible surface-recorded waveforms and uncover their underlying patterns.
+Satellite data from 2000 to 2020 show the magnetic field changing from year to year, with a source in Earth's core. The periods are close to the Alfvén time scale (about 2 years) and far shorter than the core's overturn time (about 150 years), so slow core flow cannot explain them.
 
-{% include video.liquid path="assets/video/chaos7.mp4" class="img-fluid rounded z-depth-1" controls=true %}
-<div class="caption">
-    <strong> Figure 1. </strong>Observations of geomagnetic secular variations by CHAOS-7 {% cite chaos7 %}.
-</div>
+Recent work {% cite gillet2021 %} points to MAC waves instead. These waves travel through the liquid outer core under three forces: the **Lorentz** force (magnetic), **buoyancy** (Archimedes) and the **Coriolis** force. If simulated waves match the observations, they can also tell us about the physical properties of the core.
 
-## Equations
-Here, I only present the core equations. Detailed derivations and assumptions of these equations can be found in {% cite mac %}.
+{% include video.liquid path="assets/video/chaos7.mp4" class="img-fluid" controls=true %}
+<p class="video-caption"><strong>Video.</strong> Observed changes in the geomagnetic field, from the CHAOS-7 model {% cite chaos7 %}.</p>
+
+## Simulating the waves
+
+The full problem is too complex for a theoretical solution. I built a MATLAB program on top of Prof. Yufeng Lin's earlier work on MC waves, using spherical harmonics and a simplified core. It solves three linearized equations, for flow $$\vec{u}$$, magnetic field $$\vec{b}$$ and temperature $$\Theta$$:
 
 $$
 \left\{
@@ -40,38 +44,24 @@ $$
 \right.
 $$
 
-This study utilizes harmonic analysis to numerically model the linearized physical equations. By solving the corresponding eigenfunctions, we can simulate the theoretical geomagnetic variation patterns of different eigenmodes to match with the observations. Details of the governing equations and parameter selection can be found in {% cite mclin %}.
+Each eigenmode predicts a pattern of magnetic change at the surface, which can be compared with observations. See {% cite mac %} for the derivation and {% cite mclin %} for the parameters.
 
-## Numerical Results Compared to Observations
+## Simulation and observation
 
-<div class="row justify-content-sm-center">
-    <div class="col-sm-8 mt-3 mt-md-0">
-        {% include figure.liquid path="assets/img/research/3/chaos1.png" title="example image" class="img-fluid rounded z-depth-1" %}
-    </div>
-    <div class="col-sm-8 mt-3 mt-md-0">
-        {% include figure.liquid path="assets/img/research/3/mode1.png" title="example image" class="img-fluid rounded z-depth-1" %}
-    </div>
-</div>
-<div class="caption">
-    <strong> Figure 2. </strong>Observations and simulations of geomagnetic variations. <strong> Top: </strong> Patterns of magnetic field variations observations. <strong> Bottom: </strong> Simulated magnetic variation stripes for 𝑚=6, 𝑤=0.0595 correlates with low-latitude variation patterns.
+Two weakly damped modes resemble the observed patterns at different latitudes.
+
+<div class="figure-pair">
+{% include research_figure.liquid path="3/chaos1.png" width=443 height=302 n=1 alt="World map of observed magnetic variation, strongest near the equator" caption="Observed variation, strongest at low latitudes." %}
+{% include research_figure.liquid path="3/mode1.png" width=1094 height=625 n=2 alt="Simulated mode with alternating patches along the equator" caption="Simulated mode with m = 6 and w = 0.0595, similar to the low-latitude pattern." %}
 </div>
 
-
-<div class="row justify-content-sm-center">
-    <div class="col-sm-8 mt-3 mt-md-0">
-        {% include figure.liquid path="assets/img/research/3/chaos2.png" title="example image" class="img-fluid rounded z-depth-1" %}
-    </div>
-    <div class="col-sm-8 mt-3 mt-md-0">
-        {% include figure.liquid path="assets/img/research/3/mode2.png" title="example image" class="img-fluid rounded z-depth-1" %}
-    </div>
-</div>
-<div class="caption">
-    <strong> Figure 2. </strong>Observations and simulations of geomagnetic variations. <strong> Top: </strong> Patterns of magnetic field variations observations. <strong> Bottom: </strong> Simulated magnetic variation stripes for 𝑚=7, 𝑤=0.002 correlates with high-latitude variation patterns.
+<div class="figure-pair">
+{% include research_figure.liquid path="3/chaos2.png" width=955 height=468 n=3 alt="World map of the observed magnetic variation in 2006.7, with elongated patches at high latitudes" caption="Observed variation in 2006.7, with elongated patches at high latitudes." %}
+{% include research_figure.liquid path="3/mode2.png" width=1094 height=625 n=4 alt="Simulated mode with slanted stripes at high latitudes" caption="Simulated mode with m = 7 and w = 0.002, similar to the high-latitude pattern." %}
 </div>
 
-## Breif Summary
-+ From the numerical simulation results, it can be observed that the theoretically detectable waveforms, with small time decay around 𝑚=6 and 𝑚=7, show a certain degree of correlation with actual observations near the equator and in mid to high latitudes. This partly confirms that the propagation of MAC waves, induced by the adiabatic layer at the top of the outer core, is likely the main cause of the annual magnetic variations observed by satellites.
+## Takeaways
 
-+ At higher frequencies (near 𝑤=0.6), the waveforms are primarily controlled by the Coriolis force, propagating along the axis of rotation and predominantly along mid to high latitudes. Numerical simulations have also corroborated this. Therefore, the annual magnetic variations observed in mid to high latitudes are likely due to the propagation of high-frequency MAC waves.
-
-+ At lower frequencies (around 𝑤=0.001), the effects of buoyancy induced by temperature gradients and the influence of the magnetic field gradually strengthen, showing characteristics of propagation along lower latitudes. Numerical simulations confirm this. Thus, the annual magnetic variations observed in the equatorial and mid to low latitudes are likely due to the propagation of low-frequency MAC waves.
+- **Overall:** the match partly supports MAC waves, in a layer at the top of the outer core, as the main cause of the interannual variations seen by satellites.
+- **Higher frequencies** (near w = 0.6): the Coriolis force dominates, and waves travel along the rotation axis, mostly at mid to high latitudes.
+- **Lower frequencies** (near w = 0.001): buoyancy and the magnetic field matter more, and waves travel at lower latitudes.

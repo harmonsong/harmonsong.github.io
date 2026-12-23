@@ -1,12 +1,18 @@
 ---
 layout: page_nav
-pgtitle: Non-linear CCFs Stacking for the F-J Method
-title: The Effects of Nonlinear Cross-correlation Function Stacking Methods on F-J Dispersion Extraction
+title: Nonlinear stacking for the F-J method
 description: Seismology
+venue: AGU 2023 highlighted poster
+summary: Which way of stacking noise correlations gives the clearest dispersion spectrogram?
+links:
+  - label: Poster (PDF)
+    url: /assets/pdf/AGU2023.pdf
+glance:
+  question: Nonlinear stacking cleans up noise correlations. Does it also help the F-J method, which uses the full waveform?
+  approach: Stack USArray correlations linearly and with three nonlinear methods, then compare waveforms and dispersion spectrograms.
+  finding: FPS suits the F-J method best. PWS gives the cleanest waveforms but contaminates the spectrogram.
 img: assets/img/research/1/cover_stacking.png
 thumb: /assets/img/thumbs/stacking.webp
-venue: AGU 2023 poster
-summary: Compares three nonlinear stacking methods with linear stacking, and finds that frequency-domain probability selection stacking (FPS) suits the F-J method best.
 importance: 2
 category: Methodology
 related_publications: false
@@ -17,52 +23,43 @@ cited_keys:
     - fjwang
     - leakingLi
 ---
-+ This work has been presented as a highlighted poster in the AGU 2023. 
-    <a href="{{ site.baseurl }}/assets/pdf/AGU2023.pdf" target="_blank" rel="noopener noreferrer">Download Poster PDF</a>
 
-## Abstract
+## Why stacking matters
 
-With the development of the frequency-Bessel transform (F-J) method, multimodal surface wave imaging has become a state-of-the-art approach in ambient noise tomography. Surface wave dispersion curves are derived by integrating empirical Green's functions (EGFs) across interarray spacing in seismic arrays. To improve the dispersion curve results, EGFs are obtained by stacking ambient noise correlations. The conventional linear stacking (LS) method stacks all short-duration cross-correlation functions (CCFs) over an extended time span to create the final stacks. Moreover, nonlinear stacking methods have been devised for effectiveness. However, the suitability of applying these nonlinear stacking methods to the F-J method remains uncertain, as the F-J method utilizes complete EGF waveforms, which might be altered by certain nonlinear stacking procedures. In this study, we investigate the impact of three common nonlinear stacking methods—phase-weight stacking (PWS) {% cite pws %}, root-mean-square ratio selection stacking (RMSS_SS) {% cite rmss %}, and frequency domain probability selection stacking (FPS) {% cite fps %}—on dispersion spectrogram quality compared with linear stacking (LS) results. The comparative analysis results reveal that while PWS significantly enhances the EGF waveform quality, it contaminates dispersion spectrograms. RMSS_SS moderately affects both EGF waveforms and dispersion spectrograms. However, FPS marginally improves the EGF signal-to-noise ratio (SNR) while greatly enhancing the dispersion spectrogram. Hence, we conclude that the FPS method is the most suitable nonlinear stacking approach for the F-J method.
+Ambient noise tomography recovers empirical Green's functions (EGFs) by stacking many short cross-correlation functions (CCFs). The usual choice is linear stacking (LS). Nonlinear methods raise the signal-to-noise ratio (SNR), but they can also alter the waveform.
 
-## The F-J Method
+That matters for the frequency-Bessel transform (F-J) method, which uses the complete EGF waveform to image several surface wave modes at once. Three common nonlinear methods are tested here against LS:
 
-The F-J method utilizes a Bessel function integration to reveal the dispersion spectrogram ($$I(\omega,k)$$) from the CCFs in the frequency domain ($$C(\omega,k)$$): 
+- **PWS**, phase-weighted stacking {% cite pws %}
+- **RMSS**, root-mean-square ratio selection stacking {% cite rmss %}
+- **FPS**, frequency-domain probability selection stacking {% cite fps %}
 
-$$I(\omega,k) = \int_0^{+\infty}C(\omega,k)\cdot J_0(kr)rdr$$
+## The F-J method
 
-Where $$\omega$$ is the angular frequency, r is the epicentral distance, k is the wavenumber, and $$J_0(kr)$$ is the first kind of zeroth-order Bessel function. The dispersion curves can be estimated from the local maximum of the dispersion spectrogram. In addition to the fundamental mode, it can effectively retrieve overtone dispersion curves {% cite fjwang %} and even leaking modes {% cite leakingLi %}. 
+The F-J method turns correlations $$C(r,\omega)$$ into a dispersion spectrogram $$I(\omega,k)$$ with a Bessel function integral over distance $$r$$:
 
-## Results on USArray:
+$$I(\omega,k) = \int_0^{+\infty}C(r,\omega)\, J_0(kr)\, r\,dr$$
 
-<div class="row">
-    <div class="col-sm mt-3 mt-md-0">
-        {% include figure.liquid loading="eager" path="assets/img/research/1/egfs_time.png" title="example image" class="img-fluid rounded z-depth-1" %}
-    </div>
-</div>
-<div class="caption">
-    <strong>Figure 1.</strong> Example of time-domain EGFs obtained by different stacking methods.
-</div>
+Here $$\omega$$ is angular frequency, $$k$$ is wavenumber, and $$J_0$$ is the zeroth-order Bessel function of the first kind. Dispersion curves follow the local maxima of $$I$$. Besides the fundamental mode, the method recovers overtones {% cite fjwang %} and even leaking modes {% cite leakingLi %}.
 
-<div class="row">
-    <div class="col-sm mt-3 mt-md-0">
-        {% include figure.liquid loading="eager" path="assets/img/research/1/fj.png" title="example image" class="img-fluid rounded z-depth-1" %}
-    </div>
-</div>
-<div class="caption">
-    <strong>Figure 2.</strong>  Example of dispersion spectrogram in frequency domain obtained by different stacked EGFs
-</div>
+## Effect on waveforms
 
-<div class="row">
-    <div class="col-sm mt-3 mt-md-0">
-        {% include figure.liquid loading="eager" path="assets/img/research/1/fjt.png" title="example image" class="img-fluid rounded z-depth-1" %}
-    </div>
-</div>
-<div class="caption">
-    <strong>Figure 3.</strong>  Example of dispersion spectrogram in period domain obtained by different stacked EGFs
-</div>
+{% include research_figure.liquid path="1/egfs_time.png" width=1500 height=800 n=1 alt="Six record sections of correlation waveforms against station distance, one for each stacking method" caption="Time-domain EGFs from each stacking method. PWS suppresses the background noise most strongly." %}
 
-## Breif Summary
+## Effect on dispersion
 
-+ PWS significantly improves the SNR of CCFs, while dramatically damages the dispersion spectrogram quality. (Note that the curves in the dispersion spectrograms of PWS are not overtones but artifacts)
-+ RMSS has a mild influence on both CCFs and dispersion spectrogram, which can remove some strait artifacts.
-+ FPS has a slight improvement on CCFs’ SNR, while enhancing the resolution and continuity of multimodal.
+The ranking changes in the dispersion spectrogram. FPS gives a sharper and more continuous picture, while PWS adds curves that look like overtones but are artifacts.
+
+{% include research_figure.liquid path="1/fj.png" width=2000 height=1000 n=2 alt="Six dispersion spectrograms of velocity against frequency, one for each stacking method" caption="Dispersion spectrograms by frequency." %}
+
+{% include research_figure.liquid path="1/fjt.png" width=2000 height=1000 n=3 alt="Six dispersion spectrograms of velocity against period, one for each stacking method" caption="The same comparison by period. The extra curves in the PWS panels are artifacts, not overtones." %}
+
+## Takeaways
+
+| Method | Waveform SNR | Dispersion spectrogram |
+| :----- | :----------- | :--------------------- |
+| PWS | Greatly improved | Badly damaged by artifacts |
+| RMSS | Mildly affected | Mildly affected, some straight artifacts removed |
+| FPS | Slightly improved | Better resolution and continuity across modes |
+
+A cleaner waveform does not guarantee a better dispersion result. Among the methods tested, FPS is the best nonlinear choice for the F-J method.

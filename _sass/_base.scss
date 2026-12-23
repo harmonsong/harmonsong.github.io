@@ -836,7 +836,11 @@ nav[data-toggle="toc"] {
 
 .medium-zoom-overlay,
 .medium-zoom-image--opened {
-  z-index: 999;
+  z-index: 1040;
+}
+
+.medium-zoom-image--opened {
+  background: #fff;
 }
 
 #toc-sidebar {

@@ -1,4 +1,0 @@
-User-agent: *
-Disallow:
-
-Sitemap: https://harmonsong.github.io//sitemap.xml
